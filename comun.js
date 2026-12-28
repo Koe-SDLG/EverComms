@@ -444,3 +444,18 @@ function panelTraducciones(host, resumen, D, textos){
   contar();
   return contar;
 }
+
+/* =====================================================================
+   8. ENLACES LIMPIOS  (solo cuando la página está en internet)
+   ---------------------------------------------------------------------
+   En mi PC los botones abren "portafolio.html" tal cual. Ya en Vercel
+   (http/https) los mando a /precios, /portafolio y /valoraciones, sin
+   el .html. Las rutas las define vercel.json.
+   ===================================================================== */
+const RUTAS = {"index.html": "/precios", "portafolio.html": "/portafolio", "valoraciones.html": "/valoraciones"};
+document.addEventListener("click", e => {
+  if (!/^https?:$/.test(location.protocol) || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const a = e.target.closest("a[href]"); if (!a || a.target === "_blank") return;
+  const destino = RUTAS[a.getAttribute("href")];
+  if (destino){ e.preventDefault(); location.href = destino; }
+});
