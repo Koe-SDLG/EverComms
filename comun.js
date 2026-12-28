@@ -452,7 +452,7 @@ function panelTraducciones(host, resumen, D, textos){
    (http/https) los mando a /precios, /portafolio y /valoraciones, sin
    el .html. Las rutas las define vercel.json.
    ===================================================================== */
-const RUTAS = {"index.html": "/precios", "portafolio.html": "/portafolio", "valoraciones.html": "/valoraciones"};
+const RUTAS = {"precios.html": "/precios", "portafolio.html": "/portafolio", "valoraciones.html": "/valoraciones"};
 document.addEventListener("click", e => {
   if (!/^https?:$/.test(location.protocol) || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
   const a = e.target.closest("a[href]"); if (!a || a.target === "_blank") return;

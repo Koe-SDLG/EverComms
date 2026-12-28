@@ -12,7 +12,7 @@
   ---------------------------------------------------------------------
   MIS NOTAS (para no olvidarme):
   - Son 4 archivos en la misma carpeta:
-      index.html         -> servicios, precios y pedido
+      precios.html         -> servicios, precios y pedido
       portafolio.html    -> mis trabajos
       valoraciones.html  -> esta (reseñas de clientes)
       estilos.css        -> colores y estilos que comparten todas
@@ -21,7 +21,7 @@
     Así no se cuelan spam ni reseñas falsas.
   - Todo lo editable vive en <script id="datos"> (JSON). No le cambio
     el id porque el exportador lo busca por ahí.
-  - El contacto es independiente del de index.html: si cambio mi
+  - El contacto es independiente del de precios.html: si cambio mi
     Discord allá, también lo cambio aquí en #editar.
   - Las utilidades (esc, urlSegura...) son las mismas que en las
     otras páginas.
@@ -161,7 +161,7 @@ body.editando .stats{display:none}
   <!-- botones hacia las otras páginas -->
   <div style="margin-top:22px">
     <a class="btn auto" href="portafolio.html" data-i18n="btn.port">Ver portafolio →</a>
-    <a class="btn auto sec" href="index.html" data-i18n="btn.serv">Ver servicios y precios →</a>
+    <a class="btn auto sec" href="precios.html" data-i18n="btn.serv">Ver servicios y precios →</a>
   </div>
 </header>
 <nav id="menu"></nav>
@@ -236,7 +236,7 @@ body.editando .stats{display:none}
     <h2 data-i18n="cta.titulo">¿Listo para tu mod?</h2>
     <div class="cuerpo">
       <p data-i18n="cta.texto">Elige tus servicios, cuéntame qué quieres y armamos tu pedido.</p>
-      <a class="btn auto" href="index.html" data-i18n="btn.serv">Ver servicios y precios →</a>
+      <a class="btn auto" href="precios.html" data-i18n="btn.serv">Ver servicios y precios →</a>
       <a class="btn auto sec" href="portafolio.html" data-i18n="cta.port">Ver mi portafolio →</a>
     </div>
   </section>
@@ -638,7 +638,7 @@ function pintarMenu(){
   $("menu").innerHTML =
     `<a href="#valoraciones" data-ir="valoraciones">${esc(t("nav.val"))}</a>` +
     `<a class="destacado" href="portafolio.html">${esc(t("nav.portx"))}</a>` +
-    `<a class="destacado" href="index.html">${esc(t("nav.serv"))}</a>`;
+    `<a class="destacado" href="precios.html">${esc(t("nav.serv"))}</a>`;
   $("listaCats").innerHTML = D.servicios.map(c => `<option value="${esc(T(c))}">`).join("");
 }
 
