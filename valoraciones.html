@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valoraciones | Comisiones de Mods</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<!--
+  =====================================================================
+  COMISIONES DE MODS · My Hero Ultra Rumble  ·  PÁGINA 3: VALORACIONES
+  ---------------------------------------------------------------------
+  MIS NOTAS (para no olvidarme):
+  - Son 4 archivos en la misma carpeta:
+      index.html         -> servicios, precios y pedido
+      portafolio.html    -> mis trabajos
+      valoraciones.html  -> esta (reseñas de clientes)
+      estilos.css        -> colores y estilos que comparten todas
+  - Las reseñas las modero yo: el cliente envía, yo reviso y las pego
+    desde valoraciones.html#editar y descargo la página actualizada.
+    Así no se cuelan spam ni reseñas falsas.
+  - Todo lo editable vive en <script id="datos"> (JSON). No le cambio
+    el id porque el exportador lo busca por ahí.
+  - El contacto es independiente del de index.html: si cambio mi
+    Discord allá, también lo cambio aquí en #editar.
+  - Las utilidades (esc, urlSegura...) son las mismas que en las
+    otras páginas.
+  ---------------------------------------------------------------------
+  ÍNDICE
+    CSS:  1 layout · 2 estadísticas · 3 valoraciones · 4 formulario
+          5 llamada final · 6 edición · 7 responsive
+    HTML: cabecera · editor · valoraciones · llamada final
+    JS:   0 copia original · 1 datos · 2 utilidades · 3 cabecera y menú
+          4 valoraciones · 5 formulario · 6 modo edición · 7 eventos
+          8 arranque
+  =====================================================================
+-->
+
+<style>
+/* =====================================================================
+   1. LAYOUT DE ESTA PÁGINA  (una sola columna, más angosta)
+   ===================================================================== */
+main{max-width:1000px}
+header .btn{margin-top:6px}
+
+/* =====================================================================
+   2. ESTADÍSTICAS  (los cuadritos de la cabecera)
+   ===================================================================== */
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:24px}
+.stat{
+  background:var(--noche);color:#fff;border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);
+  padding:6px 20px;min-width:120px;transform:skew(-6deg);
+}
+.stat b{display:block;font:2rem/1.1 Bangers;color:var(--amarillo);letter-spacing:1.5px}
+.stat small{font-weight:900;letter-spacing:.5px;text-transform:uppercase;font-size:.68rem}
+
+/* =====================================================================
+   3. VALORACIONES  (resumen, barras, orden y burbujas)
+   ===================================================================== */
+.resumen-res{
+  display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;background:var(--noche);color:#fff;
+  padding:14px 18px;border:3px solid var(--tinta);margin:10px 0 16px;
+}
+.promedio{text-align:center}
+.promedio b{display:block;font:3.4rem/1 Bangers;color:var(--amarillo)}
+.dist{display:grid;gap:5px;flex:1;min-width:200px}
+.barra{
+  all:unset;cursor:pointer;display:grid;grid-template-columns:32px 1fr 26px;gap:8px;
+  align-items:center;font-weight:900;font-size:.8rem;color:#fff;
+}
+.barra i{display:block;height:12px;background:#2a3a7a;border:2px solid #fff}
+.barra u{display:block;height:100%;background:var(--amarillo)}
+.barra.on>span:first-child{color:var(--amarillo)}
+.barra:disabled{opacity:.4;cursor:default}
+.barra:focus-visible{outline:3px solid var(--amarillo)}
+
+.res-tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;font-weight:900;font-size:.85rem}
+.res-tools select{width:auto}
+.quitar-filtro{all:unset;cursor:pointer;color:var(--rojo);text-decoration:underline}
+
+.estrellas{letter-spacing:2px;font-size:1.15rem}
+.estrellas .on{color:var(--amarillo);-webkit-text-stroke:1px var(--tinta)}
+.estrellas .off{color:#c9cde0}
+.resumen-res .estrellas .off{color:#4a5a99}
+
+.lista-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px 22px}
+.resena{display:flex;flex-direction:column;gap:18px}
+/* burbuja de diálogo con colita */
+.burbuja{position:relative;background:#fff9dc;border:3px solid var(--tinta);padding:12px 14px;box-shadow:4px 4px 0 var(--tinta)}
+.burbuja:after{
+  content:"";position:absolute;left:24px;bottom:-12px;width:18px;height:18px;
+  background:#fff9dc;border-right:3px solid var(--tinta);border-bottom:3px solid var(--tinta);transform:rotate(45deg);
+}
+.burbuja p{margin:6px 0 0;overflow-wrap:anywhere}
+.quien{display:flex;align-items:center;gap:10px;padding-left:6px}
+.quien small{display:block;color:#55608a}
+.avatar{
+  flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  background:var(--rojo);color:#fff;font:1.3rem Bangers;border:3px solid var(--tinta);
+}
+#verMas{display:block;margin:22px auto 0;width:auto;padding:8px 24px}
+
+/* =====================================================================
+   4. FORMULARIO DE RESEÑA
+   ===================================================================== */
+#formRes{margin-top:26px;border:3px dashed var(--tinta);padding:10px 14px;background:#f3f6ff}
+#formRes summary{font:1.3rem Bangers;letter-spacing:1.5px;cursor:pointer;color:var(--azul)}
+.fila-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+/* estrellitas clickeables: los radios van invertidos para poder iluminar las anteriores con CSS */
+.estrellas-input{display:inline-flex;flex-direction:row-reverse;gap:2px;margin-top:4px}
+.estrellas-input input{position:absolute;opacity:0;width:1px;height:1px}
+.estrellas-input label{font-size:2rem;line-height:1;cursor:pointer;color:#c9cde0;-webkit-text-stroke:1px var(--tinta)}
+.estrellas-input input:checked~label,
+.estrellas-input label:hover,
+.estrellas-input label:hover~label{color:var(--amarillo)}
+.estrellas-input input:focus-visible+label{outline:3px solid var(--azul)}
+/* campo trampa anti-spam: fuera de pantalla */
+.trampa{position:absolute;left:-9999px;height:0;overflow:hidden}
+
+/* =====================================================================
+   5. LLAMADA FINAL
+   ===================================================================== */
+.cta{text-align:center}
+.cta .cuerpo{padding:16px}
+.cta p{margin:0 0 4px;font-weight:700}
+
+/* =====================================================================
+   6. MODO EDICIÓN  (solo con #editar)
+   ===================================================================== */
+body.editando #formRes,
+body.editando .res-tools,
+body.editando #verMas,
+body.editando .stats{display:none}
+.lista-res.edicion{grid-template-columns:minmax(0,1fr)}
+.res-edit{display:grid;gap:6px;border:3px solid var(--tinta);padding:10px;background:#f3f6ff}
+.acciones{display:flex;gap:6px;flex-wrap:wrap}
+
+/* =====================================================================
+   7. RESPONSIVE  (móvil)
+   ===================================================================== */
+@media(max-width:620px){
+  .fila-form{grid-template-columns:1fr}
+  .stat{min-width:96px;padding:6px 12px}
+}
+</style>
+<link rel="icon" type="image/png" href="img/icono-v.png">
+<link rel="apple-touch-icon" href="img/icono-v.png">
+</head>
+
+<body data-doc="doc.val">
+
+<!-- =====================================================================
+     CABECERA Y MENÚ  (el menú y las estadísticas se arman desde JS)
+     ===================================================================== -->
+<header>
+  <div class="barra-idioma" id="barraIdioma"></div>
+  <span class="sello" data-i18n="sello.val">¡LO QUE DICEN!</span>
+  <h1 id="titulo"></h1>
+  <p id="subtitulo"></p>
+  <div class="stats" id="stats"></div>
+  <!-- botones hacia las otras páginas -->
+  <div style="margin-top:22px">
+    <a class="btn auto" href="portafolio.html" data-i18n="btn.port">Ver portafolio →</a>
+    <a class="btn auto sec" href="index.html" data-i18n="btn.serv">Ver servicios y precios →</a>
+  </div>
+</header>
+<nav id="menu"></nav>
+
+<main>
+
+  <!-- =================================================================
+       MODO EDICIÓN  (oculto salvo con #editar)
+       ================================================================= -->
+  <section class="panel" id="editor" style="--c:var(--verde)">
+    <h2>Modo edición</h2>
+    <div class="cuerpo">
+      <p class="nota">Pego las reseñas que ya revisé. Al terminar pulso <b>Descargar página actualizada</b> y subo ese archivo en lugar del anterior. Si salgo sin descargar, se pierden los cambios.</p>
+      <label class="campo">Título<input id="eTitulo"></label>
+      <label class="campo">Subtítulo<input id="eSub"></label>
+      <label class="campo">Mi contacto (para la reseña copiada)<input id="eContacto"></label>
+      <label class="campo">Enlace de mi hoja de Google (las reseñas que apruebo allí aparecen solas, y las nuevas llegan ahí para revisar)<input id="eApi" placeholder="https://script.google.com/macros/s/.../exec"></label>
+      <label class="campo">Enlace para recibir reseñas (opcional, tipo Formspree: https://formspree.io/f/xxxx)<input id="eEndpoint" placeholder="Vacío = el cliente copia la reseña y me la manda por Discord"></label>
+      <label class="campo">Categorías de servicio que sugiero al reseñar (una por línea)<textarea id="eServicios" rows="4"></textarea></label>
+      <details class="trad"><summary id="tradResumen">Traducciones EN / FR</summary>
+        <p class="nota">Cómo se ven mis textos en inglés y francés. Lo vacío se muestra en español.</p>
+        <div id="tradHost"></div></details>
+      <label class="campo">Cargar datos de mi archivo anterior (para no perder mis reseñas al cambiar de versión)<input type="file" id="importar" accept=".html,text/html"></label>
+      <p class="nota">Tamaño de la página: <b id="tam">…</b> </p>
+      <button class="btn" id="descargar">Descargar página actualizada</button>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       VALORACIONES  (se pinta desde D.resenas)
+       ================================================================= -->
+  <section class="panel" id="valoraciones" style="--c:var(--azul)">
+    <h2 data-i18n="nav.val">Valoraciones</h2>
+    <div class="cuerpo">
+      <div id="resumenRes"></div>
+      <div class="res-tools" id="herramientasRes"></div>
+      <div class="lista-res" id="listaRes"></div>
+      <button class="btn sec" id="verMas" hidden>Ver más reseñas</button>
+
+      <!-- formulario para que el cliente deje su reseña -->
+      <details id="formRes">
+        <summary data-i18n="val.form">¿Ya trabajamos juntos? ¡Deja tu reseña!</summary>
+        <form id="resForm" novalidate>
+          <div class="fila-form">
+            <label class="campo"><span data-i18n="val.nombre">Tu nombre o usuario *</span><input id="rNombre" maxlength="40" autocomplete="off"></label>
+            <label class="campo"><span data-i18n="val.serv">Servicio contratado</span><input id="rServicio" list="listaCats" maxlength="60" placeholder="Ej: Skins, Animaciones..." data-i18n-ph="val.serv.ph"></label>
+          </div>
+          <div class="campo"><span data-i18n="val.estrellas">Tu valoración *</span><br>
+            <div class="estrellas-input" role="radiogroup" aria-label="Valoración de 1 a 5" data-i18n-aria="val.est.aria">
+              <input type="radio" name="rEst" id="e5" value="5"><label for="e5" title="5 estrellas">★</label>
+              <input type="radio" name="rEst" id="e4" value="4"><label for="e4" title="4 estrellas">★</label>
+              <input type="radio" name="rEst" id="e3" value="3"><label for="e3" title="3 estrellas">★</label>
+              <input type="radio" name="rEst" id="e2" value="2"><label for="e2" title="2 estrellas">★</label>
+              <input type="radio" name="rEst" id="e1" value="1"><label for="e1" title="1 estrella">★</label>
+            </div>
+          </div>
+          <label class="campo"><span data-i18n="val.coment">Tu comentario *</span><textarea id="rComentario" rows="4" maxlength="500"></textarea></label>
+          <input class="trampa" id="rTrampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit" id="rEnviar" data-i18n="val.enviar">Enviar reseña</button>
+          <p id="rAviso" role="status" style="font-weight:900;font-size:.85rem"></p>
+          <textarea id="rRespaldo" rows="5" hidden readonly></textarea>
+          <p class="nota" data-i18n="val.nota">Reviso cada reseña antes de publicarla.</p>
+        </form>
+      </details>
+    </div>
+  </section>
+
+  <!-- =================================================================
+       LLAMADA FINAL
+       ================================================================= -->
+  <section class="panel cta" style="--c:var(--noche)">
+    <h2 data-i18n="cta.titulo">¿Listo para tu mod?</h2>
+    <div class="cuerpo">
+      <p data-i18n="cta.texto">Elige tus servicios, cuéntame qué quieres y armamos tu pedido.</p>
+      <a class="btn auto" href="index.html" data-i18n="btn.serv">Ver servicios y precios →</a>
+      <a class="btn auto sec" href="portafolio.html" data-i18n="cta.port">Ver mi portafolio →</a>
+    </div>
+  </section>
+</main>
+
+<footer><span data-i18n="pie.otros">Mods hechos con dedicación</span><br><span data-i18n="pie.aviso">Página de un creador fan, sin afiliación con My Hero Academia, My Hero Ultra Rumble ni sus propietarios.</span></footer>
+
+<datalist id="listaCats"></datalist>
+
+<!-- =====================================================================
+     DATOS  (mis reseñas)
+     OJO: no cambiar el id, el exportador reemplaza lo de adentro.
+     ===================================================================== -->
+<script type="application/json" id="datos">{
+  "titulo": "Valoraciones",
+  "sub": "Lo que dicen mis clientes.",
+  "contacto": "Discord: ever_2409",
+  "servicios": [
+    "Audio",
+    "Visuales y UI",
+    "Efectos del juego",
+    "Modelos 3D",
+    "Skins",
+    "Animaciones",
+    "Extras"
+  ],
+  "resenas": [
+    {
+      "nombre": ".Panndaz",
+      "estrellas": 5,
+      "servicio": "Skin mod (Sakura model over ochako)",
+      "fecha": "22/12/2026",
+      "comentario": "Amazing modder extremely kind and trustworthy kept me updated on the progress of the mod and explained everything in detail. Extremely talented and determined would definitely recommend and commission them again."
+    }
+  ],
+  "config": {"endpoint": "https://formspree.io/f/mpprrvpj"},
+  "i18n": {
+    "en": {
+      "Comisiones de Mods": "Mod Commissions",
+      "My Hero Ultra Rumble · Elige tus servicios, cuéntame los detalles y envíame tu pedido.": "My Hero Ultra Rumble · Pick your services, tell me the details and send me your order.",
+      "Audio": "Audio",
+      "Voces": "Voices",
+      "Reemplazo de una línea de voz": "Replacement of a single voice line",
+      "Reemplazo de un conjunto de voces": "Replacement of a set of voices",
+      "Reemplazo completo de voces de un personaje": "Full voice replacement for a character",
+      "Voces personalizadas para varios personajes": "Custom voices for several characters",
+      "Edición, adaptación y sincronización de audios": "Audio editing, adaptation and syncing",
+      "Efectos de sonido (SFX)": "Sound effects (SFX)",
+      "Cambio de un efecto de sonido": "Change of a single sound effect",
+      "Sonidos de habilidades": "Ability sounds",
+      "Sonidos de interfaz": "Interface sounds",
+      "Sonidos de combate": "Combat sounds",
+      "Reemplazo completo de SFX de un personaje": "Full SFX replacement for a character",
+      "Reemplazo de SFX generales del juego": "Replacement of general game SFX",
+      "Paquete personalizado de SFX": "Custom SFX pack",
+      "Música (BGM)": "Music (BGM)",
+      "Cambio de una canción específica": "Change of a specific song",
+      "Música de un menú": "Menu music",
+      "Música de combate": "Combat music",
+      "Reemplazo de toda la música del juego": "Replacement of all the game's music",
+      "Paquete musical personalizado": "Custom music pack",
+      "Visuales y UI": "Visuals & UI",
+      "Pantallas de carga": "Loading screens",
+      "Cambio de una pantalla de carga": "Change of a single loading screen",
+      "Paquete de pantallas de carga": "Loading screen pack",
+      "Reemplazo de toda la galería": "Replacement of the whole gallery",
+      "Adaptación a diferentes resoluciones": "Adaptation to different resolutions",
+      "Interfaz (UI)": "Interface (UI)",
+      "Las modificaciones completas de interfaz no incluyen actualizaciones para futuras temporadas; las adaptaciones se cotizan aparte.": "Full interface mods do not include updates for future seasons; adaptations are quoted separately.",
+      "Cambio de una imagen de interfaz": "Change of a single interface image",
+      "Iconos o elementos individuales": "Icons or individual elements",
+      "Varios elementos de interfaz": "Several interface elements",
+      "Reemplazo de un conjunto de elementos visuales": "Replacement of a set of visual elements",
+      "Reestructuración completa de la interfaz": "Complete interface redesign",
+      "Efectos del juego": "Game effects",
+      "Efectos": "Effects",
+      "Efecto de Down": "Down effect",
+      "Efecto de Guard Break": "Guard Break effect",
+      "Efectos de eliminación": "Elimination effects",
+      "Efectos de impacto": "Impact effects",
+      "Efectos de habilidades": "Ability effects",
+      "Efectos de Plus Ultra / Chaos": "Plus Ultra / Chaos effects",
+      "Reemplazo de varios efectos visuales": "Replacement of several visual effects",
+      "Paquete completo de efectos personalizados": "Complete custom effects pack",
+      "Modelos 3D": "3D models",
+      "Reemplazo de modelos": "Model replacement",
+      "No incluye modelado desde cero.": "Does not include modeling from scratch.",
+      "Reemplazo de modelo 3D existente": "Replacement of an existing 3D model",
+      "Adaptación de modelo externo al juego": "Adapting an external model to the game",
+      "Modificación de partes de un modelo": "Modification of parts of a model",
+      "Modelo de objeto": "Object model",
+      "Modelo de Supply": "Supply model",
+      "Elementos del mapa": "Map elements",
+      "Elementos del escenario": "Stage elements",
+      "Modelado desde cero": "Modeling from scratch",
+      "Tiene un costo adicional considerable según geometría, detalle, texturas, materiales y optimización.": "Carries a considerable extra cost depending on geometry, detail, textures, materials and optimization.",
+      "Objeto sencillo": "Simple object",
+      "Objeto complejo": "Complex object",
+      "Accesorios": "Accessories",
+      "Personaje sencillo": "Simple character",
+      "Personaje complejo": "Complex character",
+      "Modelado completo con adaptación al juego": "Full modeling with in-game adaptation",
+      "Skins": "Skins",
+      "Recolor sencillo": "Simple recolor",
+      "Recolor avanzado": "Advanced recolor",
+      "Modificación de texturas existentes": "Modification of existing textures",
+      "Texturas de alta calidad": "High-quality textures",
+      "Cambio de vestimenta o accesorios": "Outfit or accessory change",
+      "Modificación de partes del modelo": "Modification of model parts",
+      "Skin personalizada completa": "Complete custom skin",
+      "Skin con múltiples elementos personalizados": "Skin with multiple custom elements",
+      "Complementos (costo adicional)": "Add-ons (extra cost)",
+      "Recolor adicional": "Additional recolor",
+      "Física de cabello": "Hair physics",
+      "Física de ropa": "Clothing physics",
+      "Física de accesorios": "Accessory physics",
+      "Física personalizada adicional": "Additional custom physics",
+      "Texturas de mayor resolución": "Higher-resolution textures",
+      "Detalles adicionales de textura": "Additional texture details",
+      "Accesorios personalizados": "Custom accessories",
+      "Variantes de color adicionales": "Additional color variants",
+      "Gore": "Gore",
+      "Se cotiza individualmente. Describe el contenido para confirmar si es viable.": "Quoted individually. Describe the content so I can confirm it is feasible.",
+      "Skin Gore": "Gore skin",
+      "Modificaciones Gore en modelos existentes": "Gore modifications on existing models",
+      "Detalles y texturas especiales": "Special details and textures",
+      "Física personalizada para Gore": "Custom physics for Gore",
+      "Animaciones": "Animations",
+      "Básicas": "Basic",
+      "Caminar": "Walk",
+      "Correr": "Run",
+      "Saltar": "Jump",
+      "Agacharse": "Crouch",
+      "Trepar": "Climb",
+      "Rematar / Finish": "Finisher",
+      "Plus Ultra / Chaos": "Plus Ultra / Chaos",
+      "Animaciones comunes adicionales": "Additional common animations",
+      "Emotes": "Emotes",
+      "Emote personalizado sencillo": "Simple custom emote",
+      "Emote personalizado complejo": "Complex custom emote",
+      "Paquete de emotes": "Emote pack",
+      "Adaptación de una animación externa": "Adaptation of an external animation",
+      "Quirks y habilidades": "Quirks & abilities",
+      "Se cotizan según movimientos, duración, complejidad, transiciones y compatibilidad.": "Quoted according to movements, duration, complexity, transitions and compatibility.",
+      "Ataque básico": "Basic attack",
+      "Habilidad Quirk": "Quirk ability",
+      "Habilidad especial": "Special ability",
+      "Ultimate": "Ultimate",
+      "Paquete de animaciones de un personaje": "Animation pack for a character",
+      "Adaptación de animaciones externas": "Adaptation of external animations",
+      "Extras": "Extras",
+      "Servicios adicionales": "Additional services",
+      "Variantes adicionales de una modificación": "Additional variants of a mod",
+      "Actualización de mods antiguos": "Updating older mods",
+      "Adaptación a nuevas temporadas": "Adaptation to new seasons",
+      "Cambios fuera del acuerdo original": "Changes outside the original agreement",
+      "Entrega prioritaria (Rush)": "Priority delivery (Rush)",
+      "Paquete personalizado de varios servicios": "Custom bundle of several services",
+      "Cotizaciones: cada proyecto se evalúa antes de fijar el precio definitivo.": "Quotes: each project is assessed before the final price is set.",
+      "Pagos: método y calendario se acuerdan antes de comenzar. Proyectos grandes pueden requerir anticipo. Costo + Impuestos": "Payments: method and schedule are agreed before starting. Large projects may require a deposit. Cost + Taxes",
+      "Referencias: el cliente entrega las imágenes, audios o videos necesarios.": "References: the client provides the necessary images, audio or videos.",
+      "Cambios: se incluyen los acordados al inicio; los adicionales pueden tener costo extra.": "Changes: those agreed at the start are included; additional ones may cost extra.",
+      "Compatibilidad: no se garantiza con futuras actualizaciones del juego, salvo que se contrate.": "Compatibility: not guaranteed with future game updates unless hired separately.",
+      "Actualizaciones: adaptaciones a nuevas temporadas y parches se cobran aparte.": "Updates: adaptations to new seasons and patches are charged separately.",
+      "Limitaciones técnicas: el motor y los archivos originales pueden limitar algunos proyectos.": "Technical limitations: the engine and the original files may limit some projects.",
+      "Modelado desde cero: tarifa especial y evaluación individual.": "Modeling from scratch: special rate and individual assessment.",
+      "Gore: se acepta dentro de los límites legales y de lo acordado previamente.": "Gore: accepted within legal limits and what was agreed beforehand.",
+      "Portafolio: podré pedir permiso para mostrar el resultado, sin datos privados.": "Portfolio: I may ask permission to showcase the result, without private data.",
+      "Cancelaciones: se acuerdan antes de iniciar, considerando el trabajo ya hecho.": "Cancellations: agreed before starting, taking the work already done into account.",
+      "Entrega: en el formato acordado. No incluye soporte técnico ilimitado.": "Delivery: in the agreed format. Unlimited technical support is not included.",
+      "Portafolio": "Portfolio",
+      "Mods que he hecho para My Hero Ultra Rumble.": "Mods I've made for My Hero Ultra Rumble.",
+      "Valoraciones": "Reviews",
+      "Lo que dicen mis clientes.": "What my clients say.",
+      "Entrega: en el formato acordado (.rar, .pak). No incluye soporte técnico ilimitado.": "Delivery: in the agreed format (.rar, .pak). Unlimited technical support is not included.",
+      "Post-Entrega: Pasado 30 días después de la entrega, este podrá publicarse con fines de lucro (Ko-Fi, Patreon).": "Post-delivery: 30 days after delivery, the mod may be published for profit (Ko-fi, Patreon).",
+      "Retícula azul": "Blue reticle",
+      "UI (In-Game)": "UI (In-Game)",
+      "Cambio de la mira a una más visible y de color azul, más fácil de ver.": "Crosshair swapped for a more visible blue one that is easier to see.",
+      "Skin": "Skin",
+      "Camiseta original del GOAT (Mundial 2026), textura 100% hecha a mano, usando de referencia una camiseta original, relieve modificado para hacer parecer etiquetas reales con su relieve.": "Original jersey of the GOAT (2026 World Cup), 100% hand-made texture based on a real jersey as reference, relief modified to look like real tags with their embossing.",
+      "Bakugo con maquillaje de catrín, típico del Día de Muertos (México), también con su traje y texturizado para una apariencia más formal, además de su peinado para resaltar su rostro, por cierto, este siendo dibujado a mano.": "Bakugo with catrín makeup, typical of Day of the Dead (Mexico), also with his suit and texturing for a more formal look, plus a hairstyle that highlights his face; by the way, this one was hand-drawn.",
+      "Messi on Deku": "Messi on Deku",
+      "Bakugo Catrín": "Bakugo Catrín",
+      "Gang Orca": "Gang Orca"
+    },
+    "fr": {
+      "Comisiones de Mods": "Commandes de mods",
+      "My Hero Ultra Rumble · Elige tus servicios, cuéntame los detalles y envíame tu pedido.": "My Hero Ultra Rumble · Choisissez vos services, donnez-moi les détails et envoyez-moi votre commande.",
+      "Audio": "Audio",
+      "Voces": "Voix",
+      "Reemplazo de una línea de voz": "Remplacement d'une ligne de voix",
+      "Reemplazo de un conjunto de voces": "Remplacement d'un ensemble de voix",
+      "Reemplazo completo de voces de un personaje": "Remplacement complet des voix d'un personnage",
+      "Voces personalizadas para varios personajes": "Voix personnalisées pour plusieurs personnages",
+      "Edición, adaptación y sincronización de audios": "Montage, adaptation et synchronisation audio",
+      "Efectos de sonido (SFX)": "Effets sonores (SFX)",
+      "Cambio de un efecto de sonido": "Changement d'un effet sonore",
+      "Sonidos de habilidades": "Sons des capacités",
+      "Sonidos de interfaz": "Sons de l'interface",
+      "Sonidos de combate": "Sons de combat",
+      "Reemplazo completo de SFX de un personaje": "Remplacement complet des SFX d'un personnage",
+      "Reemplazo de SFX generales del juego": "Remplacement des SFX généraux du jeu",
+      "Paquete personalizado de SFX": "Pack de SFX personnalisé",
+      "Música (BGM)": "Musique (BGM)",
+      "Cambio de una canción específica": "Changement d'une chanson précise",
+      "Música de un menú": "Musique d'un menu",
+      "Música de combate": "Musique de combat",
+      "Reemplazo de toda la música del juego": "Remplacement de toute la musique du jeu",
+      "Paquete musical personalizado": "Pack musical personnalisé",
+      "Visuales y UI": "Visuels et interface",
+      "Pantallas de carga": "Écrans de chargement",
+      "Cambio de una pantalla de carga": "Changement d'un écran de chargement",
+      "Paquete de pantallas de carga": "Pack d'écrans de chargement",
+      "Reemplazo de toda la galería": "Remplacement de toute la galerie",
+      "Adaptación a diferentes resoluciones": "Adaptation à différentes résolutions",
+      "Interfaz (UI)": "Interface (UI)",
+      "Las modificaciones completas de interfaz no incluyen actualizaciones para futuras temporadas; las adaptaciones se cotizan aparte.": "Les modifications complètes de l'interface n'incluent pas les mises à jour pour les saisons futures ; les adaptations sont facturées à part.",
+      "Cambio de una imagen de interfaz": "Changement d'une image de l'interface",
+      "Iconos o elementos individuales": "Icônes ou éléments individuels",
+      "Varios elementos de interfaz": "Plusieurs éléments d'interface",
+      "Reemplazo de un conjunto de elementos visuales": "Remplacement d'un ensemble d'éléments visuels",
+      "Reestructuración completa de la interfaz": "Refonte complète de l'interface",
+      "Efectos del juego": "Effets du jeu",
+      "Efectos": "Effets",
+      "Efecto de Down": "Effet de Down",
+      "Efecto de Guard Break": "Effet de Guard Break",
+      "Efectos de eliminación": "Effets d'élimination",
+      "Efectos de impacto": "Effets d'impact",
+      "Efectos de habilidades": "Effets des capacités",
+      "Efectos de Plus Ultra / Chaos": "Effets de Plus Ultra / Chaos",
+      "Reemplazo de varios efectos visuales": "Remplacement de plusieurs effets visuels",
+      "Paquete completo de efectos personalizados": "Pack complet d'effets personnalisés",
+      "Modelos 3D": "Modèles 3D",
+      "Reemplazo de modelos": "Remplacement de modèles",
+      "No incluye modelado desde cero.": "N'inclut pas la modélisation à partir de zéro.",
+      "Reemplazo de modelo 3D existente": "Remplacement d'un modèle 3D existant",
+      "Adaptación de modelo externo al juego": "Adaptation d'un modèle externe au jeu",
+      "Modificación de partes de un modelo": "Modification de parties d'un modèle",
+      "Modelo de objeto": "Modèle d'objet",
+      "Modelo de Supply": "Modèle de Supply",
+      "Elementos del mapa": "Éléments de la carte",
+      "Elementos del escenario": "Éléments du décor",
+      "Modelado desde cero": "Modélisation à partir de zéro",
+      "Tiene un costo adicional considerable según geometría, detalle, texturas, materiales y optimización.": "Entraîne un surcoût important selon la géométrie, le niveau de détail, les textures, les matériaux et l'optimisation.",
+      "Objeto sencillo": "Objet simple",
+      "Objeto complejo": "Objet complexe",
+      "Accesorios": "Accessoires",
+      "Personaje sencillo": "Personnage simple",
+      "Personaje complejo": "Personnage complexe",
+      "Modelado completo con adaptación al juego": "Modélisation complète avec adaptation au jeu",
+      "Skins": "Skins",
+      "Recolor sencillo": "Recoloration simple",
+      "Recolor avanzado": "Recoloration avancée",
+      "Modificación de texturas existentes": "Modification de textures existantes",
+      "Texturas de alta calidad": "Textures haute qualité",
+      "Cambio de vestimenta o accesorios": "Changement de tenue ou d'accessoires",
+      "Modificación de partes del modelo": "Modification de parties du modèle",
+      "Skin personalizada completa": "Skin personnalisée complète",
+      "Skin con múltiples elementos personalizados": "Skin avec plusieurs éléments personnalisés",
+      "Complementos (costo adicional)": "Options (coût supplémentaire)",
+      "Recolor adicional": "Recoloration supplémentaire",
+      "Física de cabello": "Physique des cheveux",
+      "Física de ropa": "Physique des vêtements",
+      "Física de accesorios": "Physique des accessoires",
+      "Física personalizada adicional": "Physique personnalisée supplémentaire",
+      "Texturas de mayor resolución": "Textures en plus haute résolution",
+      "Detalles adicionales de textura": "Détails de texture supplémentaires",
+      "Accesorios personalizados": "Accessoires personnalisés",
+      "Variantes de color adicionales": "Variantes de couleur supplémentaires",
+      "Gore": "Gore",
+      "Se cotiza individualmente. Describe el contenido para confirmar si es viable.": "Devis au cas par cas. Décrivez le contenu pour que je confirme que c'est réalisable.",
+      "Skin Gore": "Skin Gore",
+      "Modificaciones Gore en modelos existentes": "Modifications Gore sur des modèles existants",
+      "Detalles y texturas especiales": "Détails et textures spéciaux",
+      "Física personalizada para Gore": "Physique personnalisée pour le Gore",
+      "Animaciones": "Animations",
+      "Básicas": "De base",
+      "Caminar": "Marche",
+      "Correr": "Course",
+      "Saltar": "Saut",
+      "Agacharse": "S'accroupir",
+      "Trepar": "Escalade",
+      "Rematar / Finish": "Finisher",
+      "Plus Ultra / Chaos": "Plus Ultra / Chaos",
+      "Animaciones comunes adicionales": "Animations communes supplémentaires",
+      "Emotes": "Emotes",
+      "Emote personalizado sencillo": "Emote personnalisé simple",
+      "Emote personalizado complejo": "Emote personnalisé complexe",
+      "Paquete de emotes": "Pack d'emotes",
+      "Adaptación de una animación externa": "Adaptation d'une animation externe",
+      "Quirks y habilidades": "Alters et capacités",
+      "Se cotizan según movimientos, duración, complejidad, transiciones y compatibilidad.": "Devis selon les mouvements, la durée, la complexité, les transitions et la compatibilité.",
+      "Ataque básico": "Attaque de base",
+      "Habilidad Quirk": "Capacité d'alter",
+      "Habilidad especial": "Capacité spéciale",
+      "Ultimate": "Ultime",
+      "Paquete de animaciones de un personaje": "Pack d'animations pour un personnage",
+      "Adaptación de animaciones externas": "Adaptation d'animations externes",
+      "Extras": "Extras",
+      "Servicios adicionales": "Services supplémentaires",
+      "Variantes adicionales de una modificación": "Variantes supplémentaires d'un mod",
+      "Actualización de mods antiguos": "Mise à jour d'anciens mods",
+      "Adaptación a nuevas temporadas": "Adaptation aux nouvelles saisons",
+      "Cambios fuera del acuerdo original": "Modifications hors de l'accord initial",
+      "Entrega prioritaria (Rush)": "Livraison prioritaire (Rush)",
+      "Paquete personalizado de varios servicios": "Pack personnalisé de plusieurs services",
+      "Cotizaciones: cada proyecto se evalúa antes de fijar el precio definitivo.": "Devis : chaque projet est évalué avant de fixer le prix définitif.",
+      "Pagos: método y calendario se acuerdan antes de comenzar. Proyectos grandes pueden requerir anticipo. Costo + Impuestos": "Paiements : le mode et le calendrier sont convenus avant de commencer. Les gros projets peuvent nécessiter un acompte. Coût + Taxes",
+      "Referencias: el cliente entrega las imágenes, audios o videos necesarios.": "Références : le client fournit les images, audios ou vidéos nécessaires.",
+      "Cambios: se incluyen los acordados al inicio; los adicionales pueden tener costo extra.": "Modifications : celles convenues au départ sont incluses ; les suivantes peuvent coûter un supplément.",
+      "Compatibilidad: no se garantiza con futuras actualizaciones del juego, salvo que se contrate.": "Compatibilité : non garantie avec les futures mises à jour du jeu, sauf si elle est commandée.",
+      "Actualizaciones: adaptaciones a nuevas temporadas y parches se cobran aparte.": "Mises à jour : les adaptations aux nouvelles saisons et aux correctifs sont facturées à part.",
+      "Limitaciones técnicas: el motor y los archivos originales pueden limitar algunos proyectos.": "Limites techniques : le moteur et les fichiers d'origine peuvent limiter certains projets.",
+      "Modelado desde cero: tarifa especial y evaluación individual.": "Modélisation à partir de zéro : tarif spécial et évaluation au cas par cas.",
+      "Gore: se acepta dentro de los límites legales y de lo acordado previamente.": "Gore : accepté dans les limites légales et de ce qui a été convenu au préalable.",
+      "Portafolio: podré pedir permiso para mostrar el resultado, sin datos privados.": "Portfolio : je pourrai demander l'autorisation de montrer le résultat, sans données privées.",
+      "Cancelaciones: se acuerdan antes de iniciar, considerando el trabajo ya hecho.": "Annulations : convenues avant le début, en tenant compte du travail déjà réalisé.",
+      "Entrega: en el formato acordado. No incluye soporte técnico ilimitado.": "Livraison : dans le format convenu. Le support technique illimité n'est pas inclus.",
+      "Portafolio": "Portfolio",
+      "Mods que he hecho para My Hero Ultra Rumble.": "Les mods que j'ai réalisés pour My Hero Ultra Rumble.",
+      "Valoraciones": "Avis",
+      "Lo que dicen mis clientes.": "Ce que disent mes clients.",
+      "Entrega: en el formato acordado (.rar, .pak). No incluye soporte técnico ilimitado.": "Livraison : dans le format convenu (.rar, .pak). Le support technique illimité n'est pas inclus.",
+      "Post-Entrega: Pasado 30 días después de la entrega, este podrá publicarse con fines de lucro (Ko-Fi, Patreon).": "Post-livraison : 30 jours après la livraison, le mod pourra être publié à but lucratif (Ko-fi, Patreon).",
+      "Retícula azul": "Réticule bleu",
+      "UI (In-Game)": "UI (In-Game)",
+      "Cambio de la mira a una más visible y de color azul, más fácil de ver.": "Viseur remplacé par un viseur bleu plus visible et plus facile à repérer.",
+      "Skin": "Skin",
+      "Camiseta original del GOAT (Mundial 2026), textura 100% hecha a mano, usando de referencia una camiseta original, relieve modificado para hacer parecer etiquetas reales con su relieve.": "Maillot original du GOAT (Coupe du monde 2026), texture 100 % faite à la main d'après un vrai maillot de référence, relief modifié pour imiter de vraies étiquettes avec leur relief.",
+      "Bakugo con maquillaje de catrín, típico del Día de Muertos (México), también con su traje y texturizado para una apariencia más formal, además de su peinado para resaltar su rostro, por cierto, este siendo dibujado a mano.": "Bakugo avec le maquillage de catrín, typique du Jour des Morts (Mexique), avec aussi son costume et ses textures pour un aspect plus formel, et une coiffure qui met son visage en valeur ; au fait, celui-ci a été dessiné à la main.",
+      "Messi on Deku": "Messi on Deku",
+      "Bakugo Catrín": "Bakugo Catrín",
+      "Gang Orca": "Gang Orca"
+    }
+  },
+  "api": ""
+}</script>
+
+<script src="comun.js"></script>
+<script>
+
+"use strict";
+
+/* =====================================================================
+   0. COPIA ORIGINAL
+   Guardo el HTML tal cual cargó, ANTES de pintar nada. Lo uso al
+   exportar desde #editar. Esta línea tiene que ir primero.
+   ===================================================================== */
+const ORIGINAL = "<!doctype html>\n" + document.documentElement.outerHTML;
+const ARCHIVO = "valoraciones.html";   // nombre con el que se descarga al exportar
+
+/* =====================================================================
+   1. DATOS Y ESTADO
+   ===================================================================== */
+const D = JSON.parse(document.getElementById("datos").textContent);
+// por si abro un archivo que no tenía alguna de estas partes
+D.resenas ??= [];
+D.api ??= "";   // enlace de mi hoja de Google
+D.i18n ??= {}; D.i18n.en ??= {}; D.i18n.fr ??= {};
+D.config ??= {};
+D.config.endpoint ??= "";
+D.contacto ??= "";
+D.servicios ??= [];   // categorías que sugiero en el formulario de reseña
+
+const editando = location.hash === "#editar";
+if (editando) document.body.classList.add("editando");
+
+const POR_PAGINA = 6;       // reseñas que muestro antes del "ver más"
+let REMOTAS = [];           // reseñas aprobadas que llegan de mi hoja de Google
+// lo que ve el cliente = las de la hoja + las que dejé en el HTML (sin repetir); en #editar solo edito las del HTML
+const RES = () => {
+  if (editando) return D.resenas;
+  const vistas = new Set(), k = x => (x.nombre + "|" + x.comentario).toLowerCase();
+  return [...REMOTAS, ...D.resenas].filter(x => !vistas.has(k(x)) && vistas.add(k(x)));
+};
+let filtroEst = 0;          // estrellas activas en las reseñas (0 = todas)
+let orden = "recientes";    // orden de las reseñas
+let visibles = POR_PAGINA;
+
+/* =====================================================================
+   2. UTILIDADES
+   ===================================================================== */
+// (las generales -$, esc, urlSegura, hoy, avisar...- están en comun.js)
+const est = x => Math.min(5, Math.max(1, parseInt(x.estrellas) || 5));
+const aEstrellas = n => `<span class="on">${"★".repeat(n)}</span><span class="off">${"★".repeat(5 - n)}</span>`;
+const promedio = () => RES().length ? RES().reduce((a,x) => a + est(x), 0) / RES().length : 0;
+const colorAvatar = n => ["#e0262f","#1246a8","#12a37f","#7b2cbf","#d96b00"][[...String(n)].reduce((a,c) => a + c.charCodeAt(0), 0) % 5];
+
+/* =====================================================================
+   3. CABECERA Y MENÚ
+   ===================================================================== */
+function pintarTextos(){
+  $("titulo").textContent = T(D.titulo);
+  $("subtitulo").textContent = T(D.sub);
+}
+
+function pintarMenu(){
+  $("menu").innerHTML =
+    `<a href="#valoraciones" data-ir="valoraciones">${esc(t("nav.val"))}</a>` +
+    `<a class="destacado" href="portafolio.html">${esc(t("nav.portx"))}</a>` +
+    `<a class="destacado" href="index.html">${esc(t("nav.serv"))}</a>`;
+  $("listaCats").innerHTML = D.servicios.map(c => `<option value="${esc(T(c))}">`).join("");
+}
+
+// cuadritos de la cabecera (solo si ya hay reseñas)
+function pintarStats(){
+  const R = RES(), bien = R.filter(x => est(x) >= 4).length;
+  $("stats").innerHTML = R.length
+    ? `<div class="stat"><b>${R.length}</b><small>${esc(t("val.stat.val"))}</small></div>` +
+      `<div class="stat"><b>${promedio().toFixed(1)} ★</b><small>${esc(t("val.stat.prom"))}</small></div>` +
+      `<div class="stat"><b>${Math.round(bien / R.length * 100)}%</b><small>${esc(t("val.stat.bien"))}</small></div>`
+    : "";
+}
+
+/* =====================================================================
+   4. VALORACIONES
+   ===================================================================== */
+function resenasVista(){
+  let r = RES().map((x,i) => ({...x, _i:i}));
+  if (filtroEst) r = r.filter(x => est(x) === filtroEst);
+  if (orden === "mejor") r.sort((a,b) => est(b) - est(a) || a._i - b._i);
+  if (orden === "peor") r.sort((a,b) => est(a) - est(b) || a._i - b._i);
+  return r;   // "recientes" = el orden del arreglo (las nuevas las pongo arriba)
+}
+
+function pintarResenas(){
+  if (editando) return pintarResenasEdit();
+  const R = RES();
+  $("listaRes").classList.remove("edicion");
+  if (!R.length){
+    $("resumenRes").innerHTML = ""; $("herramientasRes").innerHTML = ""; $("verMas").hidden = true;
+    $("listaRes").innerHTML = `<p class="vacio">${esc(t("val.vacio"))}</p>`;
+    return;
+  }
+
+  // resumen: promedio + barras por estrella (click en una barra = filtrar)
+  $("resumenRes").innerHTML = `<div class="resumen-res"><div class="promedio"><b>${promedio().toFixed(1)}</b>` +
+    `<div class="estrellas">${aEstrellas(Math.round(promedio()))}</div><small>${esc(t(R.length === 1 ? "val.n1" : "val.n2", {n: R.length}))}</small></div>` +
+    `<div class="dist">${[5,4,3,2,1].map(n => {
+      const c = R.filter(x => est(x) === n).length;
+      return `<button class="barra ${filtroEst === n ? "on" : ""}" data-est="${n}" ${c ? "" : "disabled"} aria-label="${esc(t("val.barra", {c, n}))}"><span>${n} ★</span><i><u style="width:${c / R.length * 100}%"></u></i><span>${c}</span></button>`;
+    }).join("")}</div></div>`;
+
+  // orden y filtro activo
+  $("herramientasRes").innerHTML =
+    `<span>${filtroEst ? `${esc(t("val.solo", {n: filtroEst}))} <button class="quitar-filtro" data-quitar-est="1">${esc(t("val.quitar"))}</button>` : "&nbsp;"}</span>` +
+    `<label>${esc(t("val.orden"))} <select id="orden" aria-label="${esc(t("val.ord.aria"))}"><option value="recientes">${esc(t("val.ord.rec"))}</option><option value="mejor">${esc(t("val.ord.mej"))}</option><option value="peor">${esc(t("val.ord.peor"))}</option></select></label>`;
+  $("orden").value = orden;
+
+  const v = resenasVista();
+  $("listaRes").innerHTML = v.slice(0, visibles).map(x =>
+    `<article class="resena"><div class="burbuja"><div class="estrellas" aria-label="${esc(t("val.de5", {n: est(x)}))}">${aEstrellas(est(x))}</div><p>${esc(x.comentario)}</p></div>` +
+    `<div class="quien"><span class="avatar" style="background:${colorAvatar(x.nombre)}">${esc((x.nombre || "?")[0].toUpperCase())}</span><div><b>${esc(x.nombre)}</b><small>${[T(x.servicio), x.fecha].filter(Boolean).map(esc).join(" · ")}</small></div></div></article>`
+  ).join("");
+  $("verMas").hidden = v.length <= visibles;
+  $("verMas").textContent = t("val.mas", {n: v.length - visibles});
+}
+
+/* =====================================================================
+   5. FORMULARIO DE RESEÑA  (lo que envía el cliente)
+   ===================================================================== */
+async function enviarResena(e){
+  e.preventDefault();
+  if ($("rTrampa").value) return avisar("rAviso", t("val.ok"));  // si llenó la trampa es un bot, no hago nada
+
+  const r = {
+    nombre: $("rNombre").value.trim(),
+    estrellas: (document.querySelector("input[name=rEst]:checked") || {}).value,
+    servicio: $("rServicio").value.trim(),
+    comentario: $("rComentario").value.trim()
+  };
+  // valido de a uno para decirle exactamente qué falta
+  if (!r.nombre) { $("rNombre").focus(); return avisar("rAviso", t("val.e.nombre"), true); }
+  if (!r.estrellas) return avisar("rAviso", t("val.e.est"), true);
+  if (r.comentario.length < 3) { $("rComentario").focus(); return avisar("rAviso", t("val.e.com"), true); }
+
+  const txt = ["**NUEVA RESEÑA**", `Nombre: ${r.nombre}`, `Valoración: ${"★".repeat(r.estrellas)}${"☆".repeat(5 - r.estrellas)} (${r.estrellas}/5)`,
+               r.servicio && `Servicio: ${r.servicio}`, `Comentario: ${r.comentario}`].filter(Boolean).join("\n");
+
+  // 1) mi hoja de Google (queda SIN aprobar hasta que yo la revise)
+  if (urlSegura(D.api, true)){
+    $("rEnviar").disabled = true;
+    const enviada = await enviarRemoto(D.api, {tipo: "resena", ...r, trampa: ""});
+    $("rEnviar").disabled = false;
+    if (enviada){ $("resForm").reset(); return avisar("rAviso", t("val.ok")); }
+  }
+  // 2) si puse un endpoint tipo Formspree, mando directo a mi correo/panel
+  const url = urlSegura(D.config.endpoint, true);
+  if (url){
+    $("rEnviar").disabled = true;
+    try {
+      const resp = await fetch(url, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
+        body: JSON.stringify({...r, _subject:"Nueva reseña de comisiones"})});
+      if (resp.ok){ $("resForm").reset(); $("rEnviar").disabled = false; return avisar("rAviso", t("val.ok")); }
+    } catch {}
+    $("rEnviar").disabled = false;   // si falló, caigo al método manual
+  }
+  // sin endpoint: la copia y me la manda por Discord
+  const ok = await copiarTexto(txt, "rRespaldo");
+  avisar("rAviso", ok ? t("val.copiada", {c: D.contacto}) : t("val.manual"));
+  if (ok) $("resForm").reset();
+}
+
+/* =====================================================================
+   6. MODO EDICIÓN  (solo con #editar)
+   ===================================================================== */
+let temporizador;
+function medirTamano(){
+  clearTimeout(temporizador);
+  temporizador = setTimeout(() => {
+    const kb = Math.round(new Blob([JSON.stringify(D)]).size / 1024);
+    $("tam").textContent = kb + " KB";
+    $("tam").classList.toggle("aviso", kb > 2000);
+  }, 400);
+}
+
+// reseñas: aquí pego las que me llegan ya revisadas
+function pintarResenasEdit(){
+  $("resumenRes").innerHTML = "";
+  $("listaRes").classList.add("edicion");
+  $("listaRes").innerHTML = D.resenas.map((x,i) => `<div class="res-edit" data-i="${i}">
+      <input data-k="nombre" value="${esc(x.nombre)}" placeholder="Nombre del cliente" aria-label="Nombre">
+      <select data-k="estrellas" aria-label="Estrellas">${[5,4,3,2,1].map(n => `<option value="${n}" ${n === est(x) ? "selected" : ""}>${"★".repeat(n)} (${n})</option>`).join("")}</select>
+      <input data-k="servicio" list="listaCats" value="${esc(x.servicio)}" placeholder="Servicio" aria-label="Servicio">
+      <input data-k="fecha" value="${esc(x.fecha)}" placeholder="Fecha" aria-label="Fecha">
+      <textarea data-k="comentario" rows="3" placeholder="Comentario" aria-label="Comentario">${esc(x.comentario)}</textarea>
+      <div class="acciones"><button class="btn mini" data-quitar>Eliminar</button></div></div>`).join("") +
+    `<button class="btn mini" id="addRes" style="grid-column:1/-1">+ Agregar reseña recibida</button>`;
+}
+
+function iniciarEdicion(){
+  $("eTitulo").value = D.titulo; $("eSub").value = D.sub; $("eContacto").value = D.contacto; $("eEndpoint").value = D.config.endpoint; $("eApi").value = D.api;
+  $("eServicios").value = D.servicios.join("\n");
+  medirTamano();
+
+  // traducciones EN / FR de mis textos
+  const contar = panelTraducciones($("tradHost"), $("tradResumen"), D, () => [D.titulo, D.sub, ...D.servicios]);
+
+  // traer las reseñas y ajustes de mi archivo anterior
+  $("importar").addEventListener("change", e => importarArchivo(e.target, d => {
+    const en = {...D.i18n.en, ...((d.i18n || {}).en || {})}, fr = {...D.i18n.fr, ...((d.i18n || {}).fr || {})};
+    Object.assign(D, d); D.resenas ??= []; D.config ??= {}; D.config.endpoint ??= ""; D.api ??= ""; D.servicios ??= []; D.i18n = {en, fr};
+    $("eTitulo").value = D.titulo; $("eSub").value = D.sub; $("eContacto").value = D.contacto; $("eEndpoint").value = D.config.endpoint; $("eApi").value = D.api;
+    $("eServicios").value = D.servicios.join("\n");
+    pintarTextos(); pintarMenu(); pintarResenasEdit(); medirTamano(); contar();
+  }));
+
+  // textos generales
+  $("editor").addEventListener("input", e => {
+    if (e.target.id === "importar" || e.target.closest("#tradHost")) return;
+    D.titulo = $("eTitulo").value; D.sub = $("eSub").value; D.contacto = $("eContacto").value;
+    D.api = $("eApi").value.trim();
+    D.config.endpoint = $("eEndpoint").value.trim();
+    D.servicios = $("eServicios").value.split("\n").map(t => t.trim()).filter(Boolean);
+    pintarTextos(); pintarMenu(); medirTamano(); contar();
+  });
+
+  // reseñas
+  $("listaRes").addEventListener("input", e => {
+    const t = e.target.closest("[data-i]"); if (!t || !e.target.dataset.k) return;
+    D.resenas[t.dataset.i][e.target.dataset.k] = e.target.value;
+    medirTamano();
+  });
+  $("listaRes").addEventListener("click", e => {
+    const y = scrollY;
+    if (e.target.id === "addRes") D.resenas.unshift({nombre:"", estrellas:5, servicio:"", fecha:hoy(), comentario:""}); // las nuevas van arriba
+    else if (e.target.matches("[data-quitar]")) D.resenas.splice(+e.target.closest("[data-i]").dataset.i, 1);
+    else return;
+    pintarResenasEdit(); scrollTo(0,y); medirTamano();
+  });
+
+  // exportar: reemplazo el JSON del HTML original por el D actual
+  $("descargar").addEventListener("click", () => {
+    const json = jsonBonito(D).replace(/</g, "\\u003c");
+    const html = ORIGINAL.replace(/(<script type="application\/json" id="datos">)[\s\S]*?(<\/script>)/, (m,a,b) => a + json + b);
+    const url = URL.createObjectURL(new Blob([html], {type:"text/html"}));
+    const a = Object.assign(document.createElement("a"), {href:url, download:ARCHIVO});
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+}
+
+/* =====================================================================
+   7. EVENTOS GENERALES  (cliente)
+   ===================================================================== */
+// scroll suave del menú
+document.addEventListener("click", e => {
+  const ir = e.target.closest("[data-ir]");
+  if (ir){ e.preventDefault(); $(ir.dataset.ir).scrollIntoView({behavior:"smooth"}); }
+});
+
+// valoraciones: filtrar por estrellas, ordenar, ver más
+$("resumenRes").addEventListener("click", e => {
+  const b = e.target.closest("[data-est]");
+  if (!b) return;
+  filtroEst = filtroEst === +b.dataset.est ? 0 : +b.dataset.est;   // click otra vez = quitar filtro
+  visibles = POR_PAGINA; pintarResenas();
+});
+$("herramientasRes").addEventListener("click", e => {
+  if (e.target.matches("[data-quitar-est]")){ filtroEst = 0; visibles = POR_PAGINA; pintarResenas(); }
+});
+$("herramientasRes").addEventListener("change", e => {
+  if (e.target.id === "orden"){ orden = e.target.value; visibles = POR_PAGINA; pintarResenas(); }
+});
+$("verMas").addEventListener("click", () => { visibles += POR_PAGINA; pintarResenas(); });
+$("resForm").addEventListener("submit", enviarResena);
+
+// al cambiar de idioma repinto todo
+document.addEventListener("idioma", () => { pintarTextos(); pintarMenu(); pintarStats(); pintarResenas(); });
+
+// si cambio entre #editar y normal, recargo
+addEventListener("hashchange", () => { if ((location.hash === "#editar") !== editando) location.reload(); });
+
+/* =====================================================================
+   8. ARRANQUE
+   ===================================================================== */
+iniciarIdioma(D.i18n);
+pintarBarra($("barraIdioma"), false);
+if (editando) $("barraIdioma").hidden = true;   // editando siempre en español
+pintarTextos();
+pintarMenu();
+pintarStats();
+pintarResenas();
+if (editando) iniciarEdicion();
+// reseñas aprobadas desde mi hoja de Google (si falla o no hay enlace, la página sigue con las del HTML)
+else if (D.api) cargarRemoto(D.api, "resenas").then(r => {
+  if (!r) return;
+  REMOTAS = r;
+  pintarStats(); pintarResenas();
+});
+</script>
+</body>
+</html>

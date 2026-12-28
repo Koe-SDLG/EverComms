@@ -1,0 +1,149 @@
+/* =====================================================================
+   ESTILOS COMPARTIDOS · index.html y portafolio.html
+   ---------------------------------------------------------------------
+   MIS NOTAS:
+   - Aquí va lo que se repite en las dos páginas (colores, botones,
+     cabecera, menú, paneles). Lo propio de cada página está en su
+     <style> dentro de cada HTML.
+   - Si cambio un color aquí, cambia en las dos. Hay que subir este
+     archivo junto con los dos HTML (misma carpeta).
+   ---------------------------------------------------------------------
+   ÍNDICE
+     0 variables · 1 base · 2 botones · 3 cabecera y menú
+     4 layout y paneles · 5 modo edición (común)
+   ===================================================================== */
+
+/* =====================================================================
+   0. VARIABLES  (los colores que reutilizo en toda la web)
+   ===================================================================== */
+:root{
+  --azul:#1246a8;
+  --noche:#0b1330;
+  --rojo:#e0262f;
+  --amarillo:#ffd21f;
+  --verde:#12a37f;
+  --papel:#fff;
+  --tinta:#10142a;
+}
+
+/* =====================================================================
+   1. BASE  (reset, tipografías, inputs)
+   ===================================================================== */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Nunito,system-ui,sans-serif;
+  color:var(--tinta);
+  /* fondo de puntitos tipo manga */
+  background:var(--noche) radial-gradient(#1c2b66 1.6px,transparent 1.8px) 0 0/16px 16px;
+}
+h1,h2,h3,h4{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:1.5px;margin:0}
+h3{font-size:1.3rem;margin:14px 0 4px;color:var(--azul)}
+
+[hidden]{display:none!important} /* sin esto, las clases con display pisan el atributo hidden */
+
+input,textarea,select{
+  font:inherit;font-size:.92rem;width:100%;padding:8px;
+  border:2px solid var(--tinta);background:#fff;color:var(--tinta);
+}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--rojo)}
+.campo{display:block;font-weight:900;font-size:.82rem;margin-top:10px}
+
+.nota{font-size:.85rem;background:#fff6cc;border-left:6px solid var(--amarillo);padding:8px 10px;margin:8px 0}
+.vacio{margin:14px 0;font-weight:700;color:#55608a;text-align:center;grid-column:1/-1}
+footer{text-align:center;color:#cfd6f5;font-size:.82rem;padding:10px 16px 90px}
+
+/* =====================================================================
+   2. BOTONES  (.btn es el amarillo de cómic; sirve en <button> y en <a>)
+   ===================================================================== */
+.btn{
+  display:block;font-family:Bangers;letter-spacing:1.5px;font-size:1.15rem;cursor:pointer;
+  width:100%;margin-top:8px;padding:9px;text-align:center;text-decoration:none;
+  border:3px solid var(--tinta);background:var(--amarillo);color:var(--tinta);
+  box-shadow:3px 3px 0 var(--tinta);
+}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn.sec{background:#fff}
+.btn.mini{margin:0;font-size:1rem;padding:4px 10px;width:auto}
+.btn.auto{display:inline-block;width:auto;padding:9px 22px}
+.btn:disabled{opacity:.5;cursor:default}
+label.btn{display:inline-block}
+
+/* =====================================================================
+   3. CABECERA Y MENÚ
+   ===================================================================== */
+header{
+  position:relative;overflow:hidden;text-align:center;
+  padding:44px 16px 56px;background:var(--azul);border-bottom:6px solid var(--amarillo);
+}
+/* rayos de fondo */
+header:before{
+  content:"";position:absolute;inset:-60%;
+  background:repeating-conic-gradient(rgba(255,255,255,.09) 0 6deg,transparent 6deg 14deg);
+}
+header>*{position:relative}
+h1{
+  font-size:clamp(2.4rem,8vw,4.6rem);color:var(--amarillo);
+  -webkit-text-stroke:2px var(--tinta);text-shadow:5px 5px 0 var(--rojo);transform:rotate(-2deg);
+}
+header p{color:#fff;font-weight:700;margin:14px auto 0;max-width:560px}
+.sello{
+  display:inline-block;background:var(--rojo);color:#fff;font-family:Bangers;letter-spacing:2px;
+  padding:4px 16px;border:3px solid var(--tinta);transform:rotate(2deg);margin-bottom:14px;
+}
+
+nav{
+  position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;
+  padding:10px 16px;background:var(--noche);border-bottom:3px solid var(--tinta);
+}
+nav a{
+  flex:none;text-decoration:none;font-weight:900;font-size:.85rem;
+  background:#fff;color:var(--tinta);padding:7px 13px;border:2px solid var(--tinta);transform:skew(-8deg);
+}
+nav a:hover{background:var(--amarillo)}
+/* el enlace a la otra página lo marco distinto */
+nav a.destacado{background:var(--rojo);color:#fff}
+nav a.destacado:hover{background:var(--amarillo);color:var(--tinta)}
+
+/* =====================================================================
+   4. LAYOUT Y PANELES
+   ===================================================================== */
+main{max-width:1120px;margin:auto;padding:24px 16px}
+.panel{
+  background:var(--papel);border:4px solid var(--tinta);
+  box-shadow:8px 8px 0 rgba(0,0,0,.45);margin-bottom:28px;
+  scroll-margin-top:64px; /* para que el menú sticky no tape el título */
+}
+.panel>h2{
+  background:var(--c,var(--rojo));color:#fff;font-size:1.8rem;padding:10px 16px;
+  border-bottom:4px solid var(--tinta);text-shadow:2px 2px 0 var(--tinta);
+}
+.cuerpo{padding:6px 14px 14px}
+
+/* =====================================================================
+   5. MODO EDICIÓN  (común; solo se ve con #editar)
+   ===================================================================== */
+#editor{display:none}
+body.editando #editor{display:block}
+#tam.aviso{color:var(--rojo);font-weight:900}
+
+/* =====================================================================
+   6. IDIOMA Y MONEDA  (barra de la cabecera, la manejo desde comun.js)
+   ===================================================================== */
+.barra-idioma{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;margin:0 0 10px}
+.grupo-idioma{display:inline-flex;gap:4px;flex-wrap:wrap}
+.chip-h{width:auto;font:900 .78rem Nunito,sans-serif;padding:4px 10px;border:2px solid var(--tinta);background:#fff;color:var(--tinta);cursor:pointer;box-shadow:2px 2px 0 var(--tinta)}
+.chip-h.on{background:var(--amarillo)}
+select.chip-h{padding:3px 6px}
+.nota-idioma{flex-basis:100%;text-align:right;font-size:.72rem;font-weight:700;color:#fff;text-shadow:1px 1px 0 var(--tinta)}
+.conv{display:block;font-family:Nunito,sans-serif;font-size:.7rem;font-weight:700;letter-spacing:0;color:#55608a}
+.trad-fila{display:grid;grid-template-columns:1fr;gap:4px;padding:8px 0;border-bottom:1px dashed #cdd2e4}
+.trad-es{font-size:.82rem;font-weight:700;color:#55608a}
+input.falta{background:#fff0f0;border-color:var(--rojo)}
+details.trad{margin-top:12px;border:2px dashed var(--tinta);padding:8px}
+details.trad summary{cursor:pointer;font-weight:900}
+/* tapo la barra y los globitos del traductor de Google */
+.goog-te-banner-frame,.skiptranslate>iframe,#goog-gt-tt,.goog-tooltip,.goog-text-highlight{display:none!important;box-shadow:none!important;background:none!important}
+body{top:0!important}
+@media(max-width:820px){.barra-idioma{justify-content:center}.nota-idioma{text-align:center}}
