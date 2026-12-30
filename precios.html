@@ -1,10 +1,9 @@
 <!doctype html>
-<html lang="es">
-<head>
+<html lang="es"><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/content/location/location.js" id="eppiocemhmnlbhjplcgkofciiegomcon"></script><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/extend-native-history-api.js"></script><script src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/libs/requests.js"></script><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comisiones de Mods | My Hero Ultra Rumble</title>
-<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&amp;family=Nunito:wght@400;700;900&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 <!--
   =====================================================================
@@ -116,9 +115,9 @@ body.editando h2 input{font-family:Nunito,sans-serif;font-weight:900}
 </style>
 <link rel="icon" type="image/png" href="img/icono-c.png">
 <link rel="apple-touch-icon" href="img/icono-c.png">
-</head>
+<script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="9ec97583-e85c-4efe-bbd3-509927675e2d" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/200.js"></script><script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="9ec97583-e85c-4efe-bbd3-509927675e2d" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/101.js"></script></head>
 
-<body data-doc="doc.index">
+<body data-doc="doc.index" __processed_601b4c8d-4fe9-4fbb-9b79-938e18963414__="true">
 
 <!-- =====================================================================
      CABECERA Y MENÚ  (el menú se arma solo desde JS)
@@ -189,7 +188,7 @@ body.editando h2 input{font-family:Nunito,sans-serif;font-weight:900}
         <button class="btn" id="copiar" data-i18n="ped.copiar">Copiar pedido</button>
         <button class="btn sec" id="imprimir" data-i18n="ped.pdf">Guardar como PDF / Imprimir</button>
         <p id="aviso" role="status"></p>
-        <textarea id="respaldo" rows="6" hidden readonly></textarea>
+        <textarea id="respaldo" rows="6" hidden="" readonly=""></textarea>
         <p class="nota"><span data-i18n="ped.envia">Envíame el pedido copiado o el PDF a:</span> <b id="contacto" translate="no"></b><br><span data-i18n="ped.estim">El total es una estimación; confirmo el precio final antes de empezar.</span></p>
       </div>
     </div>
@@ -197,7 +196,7 @@ body.editando h2 input{font-family:Nunito,sans-serif;font-weight:900}
 </main>
 
 <footer><span data-i18n="pie.index">Mods hechos con dedicación · Precios en USD</span><br><span data-i18n="pie.aviso">Página de un creador fan, sin afiliación con My Hero Academia, My Hero Ultra Rumble ni sus propietarios.</span>
-  <br><small id="atribucion" hidden translate="no"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" style="color:#cfd6f5">Rates By Exchange Rate API</a></small></footer>
+  <br><small id="atribucion" hidden="" translate="no"><a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" style="color:#cfd6f5">Rates By Exchange Rate API</a></small></footer>
 
 <!-- cosas sueltas: botón flotante (móvil) y plantilla del PDF -->
 <button class="btn" id="irPedido"></button>
@@ -220,35 +219,35 @@ body.editando h2 input{font-family:Nunito,sans-serif;font-weight:900}
           "sub": "Voces",
           "nota": "",
           "items": [
-            {"n": "Reemplazo de una línea de voz", "d": "Fácil", "p": "1", "id": "s1"},
-            {"n": "Reemplazo de un conjunto de voces", "d": "Media", "p": "5", "id": "s2"},
-            {"n": "Reemplazo completo de voces de un personaje", "d": "Media/Alta", "p": "10", "id": "s3"},
-            {"n": "Voces personalizadas para varios personajes", "d": "Alta", "p": "20", "id": "s4"},
-            {"n": "Edición, adaptación y sincronización de audios", "d": "Variable", "p": "30", "id": "s5"}
+            {"n":"Reemplazo de una línea de voz","d":"Fácil","p":"1","id":"s1"},
+            {"n":"Reemplazo de un conjunto de voces","d":"Media","p":"5","id":"s2"},
+            {"n":"Reemplazo completo de voces de un personaje","d":"Media/Alta","p":"10","id":"s3"},
+            {"n":"Voces personalizadas para varios personajes","d":"Alta","p":"20","id":"s4"},
+            {"n":"Edición, adaptación y sincronización de audios","d":"Variable","p":"30","id":"s5"}
           ]
         },
         {
           "sub": "Efectos de sonido (SFX)",
           "nota": "",
           "items": [
-            {"n": "Cambio de un efecto de sonido", "d": "Fácil", "p": "1", "id": "s6"},
-            {"n": "Sonidos de habilidades", "d": "Media", "p": "5", "id": "s7"},
-            {"n": "Sonidos de interfaz", "d": "Fácil/Media", "p": "3", "id": "s8"},
-            {"n": "Sonidos de combate", "d": "Media", "p": "5", "id": "s9"},
-            {"n": "Reemplazo completo de SFX de un personaje", "d": "Alta", "p": "10", "id": "s10"},
-            {"n": "Reemplazo de SFX generales del juego", "d": "Alta", "p": "15", "id": "s11"},
-            {"n": "Paquete personalizado de SFX", "d": "Variable", "p": "25", "id": "s12"}
+            {"n":"Cambio de un efecto de sonido","d":"Fácil","p":"1","id":"s6"},
+            {"n":"Sonidos de habilidades","d":"Media","p":"5","id":"s7"},
+            {"n":"Sonidos de interfaz","d":"Fácil/Media","p":"3","id":"s8"},
+            {"n":"Sonidos de combate","d":"Media","p":"5","id":"s9"},
+            {"n":"Reemplazo completo de SFX de un personaje","d":"Alta","p":"10","id":"s10"},
+            {"n":"Reemplazo de SFX generales del juego","d":"Alta","p":"15","id":"s11"},
+            {"n":"Paquete personalizado de SFX","d":"Variable","p":"25","id":"s12"}
           ]
         },
         {
           "sub": "Música (BGM)",
           "nota": "",
           "items": [
-            {"n": "Cambio de una canción específica", "d": "Fácil", "p": "1", "id": "s13"},
-            {"n": "Música de un menú", "d": "Fácil", "p": "1", "id": "s14"},
-            {"n": "Música de combate", "d": "Media", "p": "3", "id": "s15"},
-            {"n": "Reemplazo de toda la música del juego", "d": "Alta", "p": "12", "id": "s16"},
-            {"n": "Paquete musical personalizado", "d": "Variable", "p": "15", "id": "s17"}
+            {"n":"Cambio de una canción específica","d":"Fácil","p":"1","id":"s13"},
+            {"n":"Música de un menú","d":"Fácil","p":"1","id":"s14"},
+            {"n":"Música de combate","d":"Media","p":"3","id":"s15"},
+            {"n":"Reemplazo de toda la música del juego","d":"Alta","p":"12","id":"s16"},
+            {"n":"Paquete musical personalizado","d":"Variable","p":"15","id":"s17"}
           ]
         }
       ]
@@ -261,21 +260,21 @@ body.editando h2 input{font-family:Nunito,sans-serif;font-weight:900}
           "sub": "Pantallas de carga",
           "nota": "",
           "items": [
-            {"n": "Cambio de una pantalla de carga", "d": "Fácil", "p": "1", "id": "s18"},
-            {"n": "Paquete de pantallas de carga", "d": "Media", "p": "5", "id": "s19"},
-            {"n": "Reemplazo de toda la galería", "d": "Media/Alta", "p": "30", "id": "s20"},
-            {"n": "Adaptación a diferentes resoluciones", "d": "Variable", "p": "5", "id": "s21"}
+            {"n":"Cambio de una pantalla de carga","d":"Fácil","p":"1","id":"s18"},
+            {"n":"Paquete de pantallas de carga","d":"Media","p":"5","id":"s19"},
+            {"n":"Reemplazo de toda la galería","d":"Media/Alta","p":"30","id":"s20"},
+            {"n":"Adaptación a diferentes resoluciones","d":"Variable","p":"5","id":"s21"}
           ]
         },
         {
           "sub": "Interfaz (UI)",
           "nota": "Las modificaciones completas de interfaz no incluyen actualizaciones para futuras temporadas; las adaptaciones se cotizan aparte.",
           "items": [
-            {"n": "Cambio de una imagen de interfaz", "d": "Fácil", "p": "1", "id": "s22"},
-            {"n": "Iconos o elementos individuales", "d": "Fácil/Media", "p": "2", "id": "s23"},
-            {"n": "Varios elementos de interfaz", "d": "Media", "p": "10", "id": "s24"},
-            {"n": "Reemplazo de un conjunto de elementos visuales", "d": "Alta", "p": "15", "id": "s25"},
-            {"n": "Reestructuración completa de la interfaz", "d": "Muy alta", "p": "35", "id": "s26"}
+            {"n":"Cambio de una imagen de interfaz","d":"Fácil","p":"1","id":"s22"},
+            {"n":"Iconos o elementos individuales","d":"Fácil/Media","p":"2","id":"s23"},
+            {"n":"Varios elementos de interfaz","d":"Media","p":"10","id":"s24"},
+            {"n":"Reemplazo de un conjunto de elementos visuales","d":"Alta","p":"15","id":"s25"},
+            {"n":"Reestructuración completa de la interfaz","d":"Muy alta","p":"35","id":"s26"}
           ]
         }
       ]
@@ -288,14 +287,14 @@ body.editando h2 input{font-family:Nunito,sans-serif;font-weight:900}
           "sub": "Efectos",
           "nota": "",
           "items": [
-            {"n": "Efecto de Down", "d": "Fácil/Media", "p": "1", "id": "s27"},
-            {"n": "Efecto de Guard Break", "d": "Fácil/Media", "p": "1", "id": "s28"},
-            {"n": "Efectos de eliminación", "d": "Media", "p": "1", "id": "s29"},
-            {"n": "Efectos de impacto", "d": "Media", "p": "5", "id": "s30"},
-            {"n": "Efectos de habilidades", "d": "Media/Alta", "p": "5", "id": "s31"},
-            {"n": "Efectos de Plus Ultra / Chaos", "d": "Media/Alta", "p": "10", "id": "s32"},
-            {"n": "Reemplazo de varios efectos visuales", "d": "Variable", "p": "15", "id": "s33"},
-            {"n": "Paquete completo de efectos personalizados", "d": "Alta", "p": "25", "id": "s34"}
+            {"n":"Efecto de Down","d":"Fácil/Media","p":"1","id":"s27"},
+            {"n":"Efecto de Guard Break","d":"Fácil/Media","p":"1","id":"s28"},
+            {"n":"Efectos de eliminación","d":"Media","p":"1","id":"s29"},
+            {"n":"Efectos de impacto","d":"Media","p":"5","id":"s30"},
+            {"n":"Efectos de habilidades","d":"Media/Alta","p":"5","id":"s31"},
+            {"n":"Efectos de Plus Ultra / Chaos","d":"Media/Alta","p":"10","id":"s32"},
+            {"n":"Reemplazo de varios efectos visuales","d":"Variable","p":"15","id":"s33"},
+            {"n":"Paquete completo de efectos personalizados","d":"Alta","p":"25","id":"s34"}
           ]
         }
       ]
@@ -308,25 +307,25 @@ body.editando h2 input{font-family:Nunito,sans-serif;font-weight:900}
           "sub": "Reemplazo de modelos",
           "nota": "No incluye modelado desde cero.",
           "items": [
-            {"n": "Reemplazo de modelo 3D existente", "d": "Media", "p": "15", "id": "s35"},
-            {"n": "Adaptación de modelo externo al juego", "d": "Media/Alta", "p": "25", "id": "s36"},
-            {"n": "Modificación de partes de un modelo", "d": "Variable", "p": "5", "id": "s37"},
-            {"n": "Modelo de objeto", "d": "Media", "p": "10", "id": "s38"},
-            {"n": "Modelo de Supply", "d": "Media", "p": "15", "id": "s39"},
-            {"n": "Elementos del mapa", "d": "Variable", "p": "20", "id": "s40"},
-            {"n": "Elementos del escenario", "d": "Alta", "p": "", "id": "s41"}
+            {"n":"Reemplazo de modelo 3D existente","d":"Media","p":"15","id":"s35"},
+            {"n":"Adaptación de modelo externo al juego","d":"Media/Alta","p":"25","id":"s36"},
+            {"n":"Modificación de partes de un modelo","d":"Variable","p":"5","id":"s37"},
+            {"n":"Modelo de objeto","d":"Media","p":"10","id":"s38"},
+            {"n":"Modelo de Supply","d":"Media","p":"15","id":"s39"},
+            {"n":"Elementos del mapa","d":"Variable","p":"20","id":"s40"},
+            {"n":"Elementos del escenario","d":"Alta","p":"","id":"s41"}
           ]
         },
         {
           "sub": "Modelado desde cero",
           "nota": "Tiene un costo adicional considerable según geometría, detalle, texturas, materiales y optimización.",
           "items": [
-            {"n": "Objeto sencillo", "d": "Media", "p": "15", "id": "s42"},
-            {"n": "Objeto complejo", "d": "Alta", "p": "25", "id": "s43"},
-            {"n": "Accesorios", "d": "Variable", "p": "25", "id": "s44"},
-            {"n": "Personaje sencillo", "d": "Alta", "p": "100", "id": "s45"},
-            {"n": "Personaje complejo", "d": "Muy alta", "p": "150", "id": "s46"},
-            {"n": "Modelado completo con adaptación al juego", "d": "Muy alta", "p": "200", "id": "s47"}
+            {"n":"Objeto sencillo","d":"Media","p":"15","id":"s42"},
+            {"n":"Objeto complejo","d":"Alta","p":"25","id":"s43"},
+            {"n":"Accesorios","d":"Variable","p":"25","id":"s44"},
+            {"n":"Personaje sencillo","d":"Alta","p":"100","id":"s45"},
+            {"n":"Personaje complejo","d":"Muy alta","p":"150","id":"s46"},
+            {"n":"Modelado completo con adaptación al juego","d":"Muy alta","p":"200","id":"s47"}
           ]
         }
       ]
@@ -339,39 +338,48 @@ body.editando h2 input{font-family:Nunito,sans-serif;font-weight:900}
           "sub": "Skins",
           "nota": "",
           "items": [
-            {"n": "Recolor sencillo", "d": "Fácil", "p": "5", "id": "s48"},
-            {"n": "Recolor avanzado", "d": "Media", "p": "10", "id": "s49"},
-            {"n": "Modificación de texturas existentes", "d": "Media", "p": "15", "id": "s50"},
-            {"n": "Texturas de alta calidad", "d": "Media/Alta", "p": "10", "id": "s51"},
-            {"n": "Cambio de vestimenta o accesorios", "d": "Media/Alta", "p": "15", "id": "s52"},
-            {"n": "Modificación de partes del modelo", "d": "Alta", "p": "5", "id": "s53"},
-            {"n": "Skin personalizada completa", "d": "Alta", "p": "25", "id": "s54"},
-            {"n": "Skin con múltiples elementos personalizados", "d": "Muy alta", "p": "30", "id": "s55"}
+            {"n":"Recolor sencillo","d":"Fácil","p":"5","id":"s48"},
+            {"n":"Recolor avanzado","d":"Media","p":"10","id":"s49"},
+            {"n":"Modificación de texturas existentes","d":"Media","p":"15","id":"s50"},
+            {"n":"Texturas de alta calidad","d":"Media/Alta","p":"10","id":"s51"},
+            {"n":"Cambio de vestimenta o accesorios","d":"Media/Alta","p":"15","id":"s52"},
+            {"n":"Modificación de partes del modelo","d":"Alta","p":"5","id":"s53"},
+            {"n":"Skin personalizada completa","d":"Alta","p":"25","id":"s54"},
+            {"n":"Skin con múltiples elementos personalizados","d":"Muy alta","p":"30","id":"s55"}
           ]
         },
         {
           "sub": "Complementos (costo adicional)",
           "nota": "",
           "items": [
-            {"n": "Recolor adicional", "d": "Media", "p": "10", "id": "s56"},
-            {"n": "Física de cabello", "d": "Media/Alta", "p": "5", "id": "s57"},
-            {"n": "Física de ropa", "d": "Alta", "p": "10", "id": "s58"},
-            {"n": "Física de accesorios", "d": "Media", "p": "5", "id": "s59"},
-            {"n": "Física personalizada adicional", "d": "Media/Alta", "p": "15", "id": "s60"},
-            {"n": "Texturas de mayor resolución", "d": "Media", "p": "5", "id": "s61"},
-            {"n": "Detalles adicionales de textura", "d": "Media", "p": "5", "id": "s62"},
-            {"n": "Accesorios personalizados", "d": "Media", "p": "5", "id": "s63"},
-            {"n": "Variantes de color adicionales", "d": "Media", "p": "5", "id": "s64"}
+            {"n":"Recolor adicional","d":"Media","p":"10","id":"s56"},
+            {"n":"Física de cabello","d":"Media/Alta","p":"5","id":"s57"},
+            {"n":"Física de ropa","d":"Alta","p":"10","id":"s58"},
+            {"n":"Física de accesorios","d":"Media","p":"5","id":"s59"},
+            {"n":"Física personalizada adicional","d":"Media/Alta","p":"15","id":"s60"},
+            {"n":"Texturas de mayor resolución","d":"Media","p":"5","id":"s61"},
+            {"n":"Detalles adicionales de textura","d":"Media","p":"5","id":"s62"},
+            {"n":"Accesorios personalizados","d":"Media","p":"5","id":"s63"},
+            {"n":"Variantes de color adicionales","d":"Media","p":"5","id":"s64"}
           ]
         },
         {
           "sub": "Gore",
           "nota": "Se cotiza individualmente. Describe el contenido para confirmar si es viable.",
           "items": [
-            {"n": "Skin Gore", "d": "Variable", "p": "10", "id": "s65"},
-            {"n": "Modificaciones Gore en modelos existentes", "d": "Variable", "p": "15", "id": "s66"},
-            {"n": "Detalles y texturas especiales", "d": "Variable", "p": "20", "id": "s67"},
-            {"n": "Física personalizada para Gore", "d": "Variable", "p": "30", "id": "s68"}
+            {"n":"Skin Gore","d":"Variable","p":"30","id":"s65"},
+            {"n":"Modificaciones Gore en modelos existentes","d":"Variable","p":"20","id":"s66"},
+            {"n":"Detalles y texturas especiales","d":"Variable","p":"20","id":"s67"},
+            {"n":"Física personalizada para Gore","d":"Variable","p":"30","id":"s68"}
+          ]
+        },
+        {
+          "sub": "NSFW",
+          "nota": "Se cotiza individualmente. Describe el contenido para confirmar si es viable.",
+          "items": [
+            {"id":"n1798613002734","n":"Skin NSFW (Desde 0)","d":"Variable","p":"30"},
+            {"id":"n1798613017815","n":"Texturas con detalles","d":"Variable","p":"15"},
+            {"id":"n1798613426401","n":"Físicas especiales NSFW","d":"Variable","p":"20"}
           ]
         }
       ]
@@ -384,36 +392,36 @@ body.editando h2 input{font-family:Nunito,sans-serif;font-weight:900}
           "sub": "Básicas",
           "nota": "",
           "items": [
-            {"n": "Caminar", "d": "Fácil", "p": "3", "id": "s69"},
-            {"n": "Correr", "d": "Fácil", "p": "3", "id": "s70"},
-            {"n": "Saltar", "d": "Fácil", "p": "3", "id": "s71"},
-            {"n": "Agacharse", "d": "Fácil", "p": "3", "id": "s72"},
-            {"n": "Trepar", "d": "Fácil/Media", "p": "3", "id": "s73"},
-            {"n": "Rematar / Finish", "d": "Media", "p": "3", "id": "s74"},
-            {"n": "Plus Ultra / Chaos", "d": "Media", "p": "3", "id": "s75"},
-            {"n": "Animaciones comunes adicionales", "d": "Variable", "p": "3", "id": "s76"}
+            {"n":"Caminar","d":"Fácil","p":"3","id":"s69"},
+            {"n":"Correr","d":"Fácil","p":"3","id":"s70"},
+            {"n":"Saltar","d":"Fácil","p":"3","id":"s71"},
+            {"n":"Agacharse","d":"Fácil","p":"3","id":"s72"},
+            {"n":"Trepar","d":"Fácil/Media","p":"3","id":"s73"},
+            {"n":"Rematar / Finish","d":"Media","p":"3","id":"s74"},
+            {"n":"Plus Ultra / Chaos","d":"Media","p":"3","id":"s75"},
+            {"n":"Animaciones comunes adicionales","d":"Variable","p":"3","id":"s76"}
           ]
         },
         {
           "sub": "Emotes",
           "nota": "",
           "items": [
-            {"n": "Emote personalizado sencillo", "d": "Media", "p": "10", "id": "s77"},
-            {"n": "Emote personalizado complejo", "d": "Media/Alta", "p": "15", "id": "s78"},
-            {"n": "Paquete de emotes", "d": "Variable", "p": "25", "id": "s79"},
-            {"n": "Adaptación de una animación externa", "d": "Media/Alta", "p": "15", "id": "s80"}
+            {"n":"Emote personalizado sencillo","d":"Media","p":"10","id":"s77"},
+            {"n":"Emote personalizado complejo","d":"Media/Alta","p":"15","id":"s78"},
+            {"n":"Paquete de emotes","d":"Variable","p":"25","id":"s79"},
+            {"n":"Adaptación de una animación externa","d":"Media/Alta","p":"15","id":"s80"}
           ]
         },
         {
           "sub": "Quirks y habilidades",
           "nota": "Se cotizan según movimientos, duración, complejidad, transiciones y compatibilidad.",
           "items": [
-            {"n": "Ataque básico", "d": "Alta", "p": "10", "id": "s81"},
-            {"n": "Habilidad Quirk", "d": "Alta", "p": "15", "id": "s82"},
-            {"n": "Habilidad especial", "d": "Alta", "p": "15", "id": "s83"},
-            {"n": "Ultimate", "d": "Muy alta", "p": "20", "id": "s84"},
-            {"n": "Paquete de animaciones de un personaje", "d": "Muy alta", "p": "30", "id": "s85"},
-            {"n": "Adaptación de animaciones externas", "d": "Variable", "p": "35", "id": "s86"}
+            {"n":"Ataque básico","d":"Alta","p":"10","id":"s81"},
+            {"n":"Habilidad Quirk","d":"Alta","p":"15","id":"s82"},
+            {"n":"Habilidad especial","d":"Alta","p":"15","id":"s83"},
+            {"n":"Ultimate","d":"Muy alta","p":"20","id":"s84"},
+            {"n":"Paquete de animaciones de un personaje","d":"Muy alta","p":"30","id":"s85"},
+            {"n":"Adaptación de animaciones externas","d":"Variable","p":"35","id":"s86"}
           ]
         }
       ]
@@ -426,12 +434,12 @@ body.editando h2 input{font-family:Nunito,sans-serif;font-weight:900}
           "sub": "Servicios adicionales",
           "nota": "",
           "items": [
-            {"n": "Variantes adicionales de una modificación", "d": "", "p": "", "id": "s87"},
-            {"n": "Actualización de mods antiguos", "d": "", "p": "", "id": "s88"},
-            {"n": "Adaptación a nuevas temporadas", "d": "", "p": "", "id": "s89"},
-            {"n": "Cambios fuera del acuerdo original", "d": "", "p": "", "id": "s90"},
-            {"n": "Entrega prioritaria (Rush)", "d": "", "p": "", "id": "s91"},
-            {"n": "Paquete personalizado de varios servicios", "d": "", "p": "", "id": "s92"}
+            {"n":"Variantes adicionales de una modificación","d":"","p":"","id":"s87"},
+            {"n":"Actualización de mods antiguos","d":"","p":"","id":"s88"},
+            {"n":"Adaptación a nuevas temporadas","d":"","p":"","id":"s89"},
+            {"n":"Cambios fuera del acuerdo original","d":"","p":"","id":"s90"},
+            {"n":"Entrega prioritaria (Rush)","d":"","p":"","id":"s91"},
+            {"n":"Paquete personalizado de varios servicios","d":"","p":"","id":"s92"}
           ]
         }
       ]
@@ -600,7 +608,11 @@ body.editando h2 input{font-family:Nunito,sans-serif;font-weight:900}
       "Bakugo con maquillaje de catrín, típico del Día de Muertos (México), también con su traje y texturizado para una apariencia más formal, además de su peinado para resaltar su rostro, por cierto, este siendo dibujado a mano.": "Bakugo with catrín makeup, typical of Day of the Dead (Mexico), also with his suit and texturing for a more formal look, plus a hairstyle that highlights his face; by the way, this one was hand-drawn.",
       "Messi on Deku": "Messi on Deku",
       "Bakugo Catrín": "Bakugo Catrín",
-      "Gang Orca": "Gang Orca"
+      "Gang Orca": "Gang Orca",
+      "NSFW": "NSFW",
+      "Skin NSFW (Desde 0)": "NSFW Skin",
+      "Texturas con detalles": "Detailed texture",
+      "Físicas especiales NSFW": "Special physics"
     },
     "fr": {
       "Comisiones de Mods": "Commandes de mods",
@@ -749,7 +761,11 @@ body.editando h2 input{font-family:Nunito,sans-serif;font-weight:900}
       "Bakugo con maquillaje de catrín, típico del Día de Muertos (México), también con su traje y texturizado para una apariencia más formal, además de su peinado para resaltar su rostro, por cierto, este siendo dibujado a mano.": "Bakugo avec le maquillage de catrín, typique du Jour des Morts (Mexique), avec aussi son costume et ses textures pour un aspect plus formel, et une coiffure qui met son visage en valeur ; au fait, celui-ci a été dessiné à la main.",
       "Messi on Deku": "Messi on Deku",
       "Bakugo Catrín": "Bakugo Catrín",
-      "Gang Orca": "Gang Orca"
+      "Gang Orca": "Gang Orca",
+      "NSFW": "NSFW",
+      "Skin NSFW (Desde 0)": "Skin NSFW",
+      "Texturas con detalles": "Texture détaillée",
+      "Físicas especiales NSFW": "Physiques spéciales"
     }
   }
 }</script>
@@ -1010,6 +1026,4 @@ actualizarPedido();
 if (editando) iniciarEdicion();
 // tasas de cambio (si falla, simplemente no aparece el selector de moneda)
 else cargarTasas().then(ok => { if (ok){ pintarMonedas(); $("atribucion").hidden = false; refrescarTodo(); } });
-</script>
-</body>
-</html>
+</script></body></html>
