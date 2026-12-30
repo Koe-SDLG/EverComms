@@ -85,6 +85,7 @@ const NOMBRES = {es:"Español", en:"English", fr:"Français"};
 
 const UI = {
   /* ---- común ---- */
+  "tema.aria":    ["Modo oscuro", "Dark mode", "Mode sombre"],
   "idioma.aria":   ["Idioma", "Language", "Langue"],
   "idioma.otro":   ["🌐 Otro idioma…", "🌐 Other language…", "🌐 Autre langue…"],
   "idioma.gaviso": ["Traducción automática de Google (puede tener errores). Google puede guardar cookies.", "Automatic translation by Google (may contain errors). Google may set cookies.", "Traduction automatique par Google (peut contenir des erreurs). Google peut déposer des cookies."],
@@ -257,11 +258,26 @@ function aplicarIdioma(){
   const otro = $("otroIdioma");
   if (otro){ otro.options[0].textContent = t("idioma.otro"); otro.value = leer("cm_goog") || ""; otro.setAttribute("aria-label", t("idioma.aria")); }
   pintarMonedas();
+  pintarTema();
+}
+
+// modo oscuro (se guarda en este navegador; el HTML ya viene sin él)
+function fijarTema(m){
+  if (m === "dark") document.documentElement.dataset.tema = "dark"; else delete document.documentElement.dataset.tema;
+  guardar("cm_tema", m);
+  pintarTema();
+}
+function pintarTema(){
+  const b = $("btnTema"); if (!b) return;
+  const oscuro = document.documentElement.dataset.tema === "dark";
+  b.setAttribute("aria-checked", oscuro); b.setAttribute("aria-label", t("tema.aria")); b.title = t("tema.aria");
+  b.classList.toggle("oscuro", oscuro);
 }
 
 // barra de idioma (y de moneda en index) dentro de la cabecera
 function pintarBarra(host, conMoneda){
   host.innerHTML =
+    `<button type="button" id="btnTema" class="chip-h tema" role="switch" translate="no"><span class="sol">☀️</span><span class="luna">🌙</span></button>` +
     `<span class="grupo-idioma" role="group">` +
       LANGS.map(l => `<button type="button" class="chip-h" data-lang="${l}" title="${NOMBRES[l]}" translate="no">${l.toUpperCase()}</button>`).join("") +
       `<select id="otroIdioma" class="chip-h" translate="no"><option value=""></option>${OTROS.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join("")}</select>` +
@@ -269,6 +285,7 @@ function pintarBarra(host, conMoneda){
     (conMoneda ? `<select id="selMoneda" class="chip-h" translate="no" hidden></select>` : "") +
     `<small class="nota-idioma" id="avisoGoogle" hidden></small><small class="nota-idioma" id="notaMoneda" hidden></small>`;
   host.addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b) fijarIdioma(b.dataset.lang); });
+  host.addEventListener("click", e => { if (e.target.closest("#btnTema")) fijarTema(document.documentElement.dataset.tema === "dark" ? "light" : "dark"); });
   host.addEventListener("change", e => {
     if (e.target.id === "otroIdioma") e.target.value ? irGoogle(e.target.value) : fijarIdioma(LANG);
     if (e.target.id === "selMoneda"){ MONEDA = e.target.value; guardar("cm_cur", MONEDA); pintarMonedas(); document.dispatchEvent(new Event("moneda")); }

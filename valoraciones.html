@@ -145,6 +145,8 @@ body.editando .stats{display:none}
 </style>
 <link rel="icon" type="image/png" href="img/icono-v.png">
 <link rel="apple-touch-icon" href="img/icono-v.png">
+<script>/* modo oscuro: lo aplico antes de pintar para que no parpadee (comun.js guarda la elección) */
+try{if(localStorage.getItem("cm_tema")==="dark")document.documentElement.dataset.tema="dark"}catch(e){}</script>
 </head>
 
 <body data-doc="doc.val">
@@ -586,7 +588,7 @@ body.editando .stats{display:none}
    Guardo el HTML tal cual cargó, ANTES de pintar nada. Lo uso al
    exportar desde #editar. Esta línea tiene que ir primero.
    ===================================================================== */
-const ORIGINAL = "<!doctype html>\n" + document.documentElement.outerHTML;
+const ORIGINAL = "<!doctype html>\n" + document.documentElement.outerHTML.replace(/ data-tema="\w+"/, "");   // sin el modo oscuro puesto, para no guardarlo en el archivo
 const ARCHIVO = "valoraciones.html";   // nombre con el que se descarga al exportar
 
 /* =====================================================================

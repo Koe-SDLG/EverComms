@@ -115,7 +115,9 @@ body.editando h2 input{font-family:Nunito,sans-serif;font-weight:900}
 </style>
 <link rel="icon" type="image/png" href="img/icono-c.png">
 <link rel="apple-touch-icon" href="img/icono-c.png">
-<script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="9ec97583-e85c-4efe-bbd3-509927675e2d" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/200.js"></script><script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="9ec97583-e85c-4efe-bbd3-509927675e2d" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/101.js"></script></head>
+<script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="9ec97583-e85c-4efe-bbd3-509927675e2d" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/200.js"></script><script bis_use="true" type="text/javascript" charset="utf-8" nonce="" data-dynamic-id="9ec97583-e85c-4efe-bbd3-509927675e2d" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/101.js"></script><script>/* modo oscuro: lo aplico antes de pintar para que no parpadee (comun.js guarda la elección) */
+try{if(localStorage.getItem("cm_tema")==="dark")document.documentElement.dataset.tema="dark"}catch(e){}</script>
+</head>
 
 <body data-doc="doc.index" __processed_601b4c8d-4fe9-4fbb-9b79-938e18963414__="true">
 
@@ -779,7 +781,7 @@ body.editando h2 input{font-family:Nunito,sans-serif;font-weight:900}
    Guardo el HTML tal cual cargó, ANTES de pintar nada. Lo uso al
    exportar desde #editar. Esta línea tiene que ir primero.
    ===================================================================== */
-const ORIGINAL = "<!doctype html>\n" + document.documentElement.outerHTML;
+const ORIGINAL = "<!doctype html>\n" + document.documentElement.outerHTML.replace(/ data-tema="\w+"/, "");   // sin el modo oscuro puesto, para no guardarlo en el archivo
 const ARCHIVO = "precios.html";   // nombre con el que se descarga al exportar
 
 /* =====================================================================
